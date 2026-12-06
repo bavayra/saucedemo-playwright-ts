@@ -54,7 +54,7 @@
 * **Steps:**
   1. Open `/inventory.html`
   2. Inspect images across all 6 product cards
-* **Expected Result:** Each product displays its own matching image correctly (size, position)
+* **Expected Result:** Each product displays its own matching image correctly
 * **Actual Result:** All product cards show the same (cute dog) placeholder image
 * **Status:** Fail (see [BUG-01](./bug-reports.md#bug-01-all-product-cards-display-the-same-placeholder-image-for-problem_user))
 
