@@ -39,4 +39,10 @@ export class InventoryPage {
     const rawTexts = await this.itemPrices.allInnerTexts();
     return rawTexts.map((text) => Number(text.replace('$', '').trim()));
   }
+  async addFirstItemToCart(): Promise<void> {
+    await this.inventoryItems.first().locator('button').click();
+  }
+  async openCart(): Promise<void> {
+    await this.page.locator('[data-test="shopping-cart-link"]').click();
+  }
 }
