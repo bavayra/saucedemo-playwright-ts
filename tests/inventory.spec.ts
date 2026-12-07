@@ -22,4 +22,17 @@ test.describe('Catalog & Sorting', () => {
     expect(imageSources).toHaveLength(6);
     expect(uniqueImageSources.size).toBe(6);
   });
+
+  test('TC-07: Sort products by price (low to high)', async ({ page }) => {
+    await loginPage.login('standard_user', 'secret_sauce');
+    await expect(page).toHaveURL(/.*inventory\.html/);
+	await inventoryPage.sortBy('lohi');
+
+    const actualPrices = await inventoryPage.getPricesAsNumbers();
+    const expectedPrices = [...actualPrices].sort((a, b) => a - b);
+
+	expect(actualPrices.length).toBeGreaterThan(0);
+    expect(actualPrices).toEqual(expectedPrices);
+  });
+  
 });
