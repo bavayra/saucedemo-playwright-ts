@@ -56,7 +56,7 @@
   2. Inspect images across all 6 product cards
 * **Expected Result:** Each product displays its own matching image correctly
 * **Actual Result:** All product cards show the same (cute dog) placeholder image
-* **Status:** Fail (see [BUG-01](./bug-reports.md#bug-01-all-product-cards-display-the-same-placeholder-image-for-problem_user))
+* **Status:** Fail (Known Bug: duplicate product images displayed for `problem_user` see [BUG-01](./bug-reports.md#bug-01-all-product-cards-display-the-same-placeholder-image-for-problem_user))
 
 ### TC-07: Sort products by price (low to high)
 * **Module:** Catalog
@@ -75,7 +75,7 @@
   2. Select `Price (high to low)`
 * **Expected Result:** Products are sorted in descending price order from `$49.99` to `$7.99`
 * **Actual Result:** Products are not sorted (remain in the same order), selecting any of the sorting options does not affect products' order
-* **Status:** Fail (see [BUG-02](./bug-reports.md#bug-02-product-sorting-does-not-work-for-problem_user))
+* **Status:** Fail (Known Bug: price sorting high-to-low does not work for `problem_user`, see [BUG-02](./bug-reports.md#bug-02-product-sorting-does-not-work-for-problem_user))
 
 ### TC-09: Complete E2E checkout flow
 * **Module:** Cart & Checkout
