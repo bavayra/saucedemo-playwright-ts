@@ -48,4 +48,24 @@ test.describe('Cart & Checkout', () => {
     await expect(page).toHaveURL(/.*checkout-complete\.html/);
     await expect(completePage.completeHeader).toHaveText('Thank you for your order!');
   });
+
+   test('TC-10: Add and remove multiple items in cart', async ({ page }) => {
+    await expect(inventoryPage.cartBadge).toBeHidden();
+
+    await inventoryPage.addItemToCartByName('Sauce Labs Backpack');
+    await expect(page).toHaveURL(/.*inventory\.html/);
+    await expect(inventoryPage.cartBadge).toHaveText('1');
+
+    await inventoryPage.addItemToCartByName('Sauce Labs Fleece Jacket');
+    await expect(page).toHaveURL(/.*inventory\.html/);
+    await expect(inventoryPage.cartBadge).toHaveText('2');
+
+    await inventoryPage.removeItemFromCartByName('Sauce Labs Backpack');
+    await expect(page).toHaveURL(/.*inventory\.html/);
+    await expect(inventoryPage.cartBadge).toHaveText('1');
+
+    await inventoryPage.removeItemFromCartByName('Sauce Labs Fleece Jacket');
+    await expect(page).toHaveURL(/.*inventory\.html/);
+    await expect(inventoryPage.cartBadge).toBeHidden();
+  });
 });
