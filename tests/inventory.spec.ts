@@ -1,0 +1,25 @@
+import { test, expect } from '@playwright/test';
+import { LoginPage } from '../pages/LoginPage';
+import { InventoryPage } from '../pages/InventoryPage';
+
+test.describe('Catalog & Sorting', () => {
+  let loginPage: LoginPage;
+  let inventoryPage: InventoryPage;
+
+  test.beforeEach(async ({ page }) => {
+    loginPage = new LoginPage(page);
+    inventoryPage = new InventoryPage(page);
+    await loginPage.goto();
+  });
+
+  test('TC-06: Verify unique product images for problem_user', async ({ page }) => {
+    await loginPage.login('problem_user', 'secret_sauce');
+    await expect(page).toHaveURL(/.*inventory\.html/);
+
+    const imageSources = await inventoryPage.getImageSources();
+    const uniqueImageSources = new Set(imageSources);
+
+    expect(imageSources).toHaveLength(6);
+    expect(uniqueImageSources.size).toBe(6);
+  });
+});
