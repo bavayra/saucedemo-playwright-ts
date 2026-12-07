@@ -34,5 +34,16 @@ test.describe('Catalog & Sorting', () => {
 	expect(actualPrices.length).toBeGreaterThan(0);
     expect(actualPrices).toEqual(expectedPrices);
   });
-  
+
+   test('TC-08: Sort products by price (high to low) as a problem_user', async ({ page }) => {
+    await loginPage.login('problem_user', 'secret_sauce');
+    await expect(page).toHaveURL(/.*inventory\.html/);
+	await inventoryPage.sortBy('hilo');
+
+    const actualPrices = await inventoryPage.getPricesAsNumbers();
+    const expectedPrices = [...actualPrices].sort((a, b) => b - a);
+
+	expect(actualPrices.length).toBeGreaterThan(0);
+    expect(actualPrices).toEqual(expectedPrices);
+  });
 });
